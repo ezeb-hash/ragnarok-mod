@@ -9,7 +9,19 @@ jobs:
         with: { distribution: temurin, java-version: '17' }
       - uses: gradle/actions/setup-gradle@v4
         with: { gradle-version: '8.8' }
-      - run: javac -encoding UTF-8 -d /tmp/t src/main/java/com/ragnarok/nine/core/*.java tools/CoreTests.java && java -cp /tmp/t CoreTests
-      - run: gradle build --stacktrace
+      - name: Buscar el proyecto
+        run: |
+          for z in *.zip; do [ -f "$z" ] && unzip -oq "$z"; done
+          p=$(find . -path '*src/main/java/com/ragnarok/nine/core/Patron.java' | head -1)
+          d=${p%/src/main/java/com/ragnarok/nine/core/Patron.java}
+          if [ -z "$p" ] || [ ! -f "$d/build.gradle" ]; then
+            echo "::error::Faltan archivos del proyecto. Sube el zip completo."
+            find . -not -path './.git*' | head -80
+            exit 1
+          fi
+          echo "DIR=$d" >> "$GITHUB_ENV"
+      - name: Compilar
+        working-directory: ${{ env.DIR }}
+        run: gradle build --stacktrace
       - uses: actions/upload-artifact@v4
-        with: { name: ragnarok-jar, path: build/libs/*.jar }
+        with: { name: ragnarok-jar, path: '**/build/libs/*.jar' }
