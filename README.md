@@ -1,4 +1,4 @@
-# RAGNARÖK: THE NINE REALMS — v0.1.0 (Forge 1.20.1 + GeckoLib 4)
+# RAGNARÖK: THE NINE REALMS — v0.2.0 (Forge 1.20.1 + GeckoLib 4)
 
 ## Estado
 **No compilado ni probado en el juego.** Solo se ha probado la lógica de `core/` (tools/CoreTests.java)
@@ -17,27 +17,19 @@ Configuración: `config/ragnarok-common.toml`.
 
 ## Uso
 - El altar aparece a 12 bloques al este del spawn (`/ragnarok estado` muestra las coordenadas).
-- Clic en el pedestal: elegir patronazgo. La runa personal abre el árbol.
-- En el árbol: clic para desbloquear o equipar. Tecla R: usar la mecánica.
-- Admin: `/ragnarok runa|favor|caceria|reiniciarpatron`.
+- Clic en el pedestal: elegir patronazgo. La runa personal o la tecla K abren Yggdrasil.
+- En el árbol: clic desbloquea o asigna; con el ratón sobre un nodo, pulsa una tecla de habilidad para ponerlo
+  en ella; clic derecho lo quita.
+- Habilidades: R, Z, V, G, B, N (cambiables en Opciones > Controles).
+- Fenrir: fabrica el Cuerno de Gleipnir y úsalo de noche a cielo abierto.
+    Receta (filas): hueso, cadena, hueso / lingote de hierro, bloque de oro, lingote de hierro / hueso, cadena, hueso.
+- Brasero rúnico: lingote, carbón, lingote / _, adoquín, _ / 3 adoquines.
+- Admin: `/ragnarok runa|favor|caceria|jefe|reiniciarpatron`.
 
-## Incluido
-- Altar con pedestal GeckoLib (la estructura alrededor usa bloques vanilla) y protegido.
-- 13 runas diarias: sorteo ponderado sin repeticiones recientes, historial, aviso gráfico.
-  Efecto: doble favor ese día a los seguidores; la de Fenrir inicia la Cacería.
-- 10 patronazgos, runa personal, 5 rangos, árboles de 20 nodos con interfaz.
-- 22 mecánicas con efecto: 7 de Thor, 7 de Fenrir y 1 de cada uno de los otros ocho. Las demás 178 salen como pendientes.
-- Cacería de Fenrir.
-- Draugr con modelo, animaciones (reposo, andar, ataque, muerte) y aparición natural.
-- Cronología: etapas 1 a 5 y cuenta regresiva persistente.
+## Incluido en 0.2.0
+200 habilidades (activas y pasivas), 6 casillas simultáneas con barra en pantalla, árbol Yggdrasil,
+dibujo propio para las 13 runas, brasero rúnico y el jefe Fenrir (3 fases).
 
 ## Pendiente
-178 mecánicas; Fenrir, Jörmungandr, Nidhöggr, gigantes, trolls y elfos como criaturas; maldiciones;
-eventos; dimensiones; Codex; bandos y guerra final; interfaces de historial y cronología;
-sonidos propios (ahora vanilla); arte definitivo (las texturas son provisionales).
-El favor por exploración y desafíos tampoco existe aún: se gana combatiendo y cazando.
-
-## Siguiente paso propuesto
-1. Compilar y probar, corrigiendo errores.
-2. Completar las 20 mecánicas de Thor y Fenrir.
-3. Criatura y jefe Fenrir. 4. Maldiciones y eventos. 5. Codex. 6. Dimensiones. 7. Ragnarök.
+Efectos de estado propios (ahora se usan los de Minecraft), partículas y sonidos propios, música,
+eventos, otras criaturas, dimensiones, Codex y guerra final.
